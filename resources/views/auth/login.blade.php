@@ -41,7 +41,7 @@
 
       <!-- Submit Button -->
       <button type="submit"
-        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+        class="w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800 transition font-bold shadow-md hover:shadow-lg">
         Login
       </button>
     </form>

@@ -1,141 +1,99 @@
 @extends('backend.master')
 
-<style>
-.form-wrapper {
-    max-width: 600px;
-    margin: 40px auto;
-    background: #ffffff;
-    padding: 25px 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
-}
-
-.form-wrapper h2 {
-    text-align: center;
-    font-weight: 700;
-    margin-bottom: 25px;
-    color: #333;
-}
-
-.form-wrapper .mb-3 label {
-    font-weight: 600;
-    color: #444;
-    margin-bottom: 6px;
-    display: block;
-}
-
-.form-wrapper .form-control {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 15px;
-}
-
-.form-wrapper .form-control:focus {
-    border-color: #007bff;
-    box-shadow: 0px 0px 4px rgba(0,123,255,0.4);
-}
-
-.form-wrapper .btn {
-    padding: 10px 18px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.form-wrapper .btn-primary {
-    background: #007bff;
-    border: none;
-}
-
-.form-wrapper .btn-primary:hover {
-    background: #acb1b7ff;
-}
-
-.form-wrapper .btn-secondary {
-    background: #6c757d;
-    border: none;
-    margin-left: 5px;
-    text-decoration: none;
-}
-
-.form-wrapper .btn-secondary:hover {
-    background: #7bacddff;
-}
-
-/* Error Messages */
-.alert-danger {
-    background: #f8d7da;
-    color: #721c24;
-    padding: 12px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-}
-</style>
-
 @section('content')
-<div class="form-wrapper">
-    <h2>Edit Exam</h2>
+<div class="max-w-4xl mx-auto">
+    
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{{ route('exams.index') }}" class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow hover:bg-gray-100 transition text-blue-900">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h2 class="text-2xl font-bold text-blue-900">Edit Exam</h2>
+    </div>
 
     @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r shadow-sm">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-circle text-red-500"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-bold text-red-800">There were errors with your submission</h3>
+                    <ul class="mt-2 list-disc list-inside text-sm text-red-700 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
         </div>
     @endif
 
-    <form action="{{ route('exams.update', $exam->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+    <div class="bg-white rounded-xl shadow-md p-8 border-t-4 border-red-600">
+        <form action="{{ route('exams.update', $exam->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-        <div class="mb-3">
-            <label>Exam Name</label>
-            <input type="text" name="exam_name" class="form-control"
-                   value="{{ old('exam_name', $exam->exam_name) }}" required>
-        </div>
+            <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Exam Details</h3>
 
-        <div class="mb-3">
-            <label>Course</label>
-            <select name="course_id" class="form-control" required>
-                @foreach($courses as $course)
-                    <option value="{{ $course->id }}"
-                        {{ $exam->course_id == $course->id ? 'selected' : '' }}>
-                        {{ $course->course_name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Exam Name -->
+                <div class="md:col-span-2">
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Exam Name <span class="text-red-500">*</span></label>
+                    <input type="text" name="exam_name" value="{{ old('exam_name', $exam->exam_name) }}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" required>
+                </div>
 
-        <div class="mb-3">
-            <label>Exam Year</label>
-            <input type="number" name="exam_year" class="form-control"
-                   value="{{ old('exam_year', $exam->exam_year) }}" required>
-        </div>
+                <!-- Course -->
+                <div class="md:col-span-2">
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Course <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="course_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Course</option>
+                            @foreach($courses as $course)
+                            <option value="{{ $course->id }}" {{ $exam->course_id == $course->id ? 'selected' : '' }}>
+                                {{ $course->course_name }}
+                            </option>
+                            @endforeach
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                             <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label>Term</label>
-            <input type="text" name="exam_term" class="form-control"
-                   value="{{ old('exam_term', $exam->exam_term) }}" required>
-        </div>
+                <!-- Year & Term -->
+                <div>
+                   <label class="block mb-2 text-sm font-bold text-gray-700">Exam Year <span class="text-red-500">*</span></label>
+                   <input type="text" name="exam_year" value="{{ old('exam_year', $exam->exam_year) }}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" required>
+                </div>
 
-        <div class="mb-3">
-            <label>Start Date</label>
-            <input type="date" name="start_date" class="form-control"
-                   value="{{ old('start_date', $exam->start_date) }}" required>
-        </div>
+                <div>
+                   <label class="block mb-2 text-sm font-bold text-gray-700">Exam Term <span class="text-red-500">*</span></label>
+                   <input type="text" name="exam_term" value="{{ old('exam_term', $exam->exam_term) }}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" required>
+                </div>
 
-        <div class="mb-3">
-            <label>End Date</label>
-            <input type="date" name="end_date" class="form-control"
-                   value="{{ old('end_date', $exam->end_date) }}" required>
-        </div>
+                <!-- Dates -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Start Date <span class="text-red-500">*</span></label>
+                    <input type="date" name="start_date" value="{{ old('start_date', $exam->start_date) }}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" required>
+                </div>
+                
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">End Date <span class="text-red-500">*</span></label>
+                    <input type="date" name="end_date" value="{{ old('end_date', $exam->end_date) }}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" required>
+                </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary">Update Exam</button>
-        <a href="{{ route('exams.index') }}" class="btn btn-secondary">Back</a>
-    </form>
+            <div class="flex items-center gap-4 border-t pt-6">
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fas fa-save"></i> Update Exam
+                </button>
+                <a href="{{ route('exams.index') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg transition">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
 </div>
 @endsection
+

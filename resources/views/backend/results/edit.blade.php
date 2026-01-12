@@ -1,167 +1,136 @@
 @extends('backend.master')
 
-
-<style>
-    /* ---------- Wrapper Box ---------- */
-    .form-wrapper {
-        max-width: 650px;
-        margin: 40px auto;
-        background: #ffffff;
-        padding: 30px 35px;
-        border-radius: 12px;
-        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.12);
-    }
-
-    /* ---------- Title ---------- */
-    .form-wrapper h2 {
-        text-align: center;
-        font-weight: 700;
-        margin-bottom: 25px;
-        color: #333;
-    }
-
-    /* ---------- Labels & Inputs ---------- */
-    .form-wrapper label {
-        font-weight: 600;
-        color: #444;
-        margin-bottom: 6px;
-        display: block;
-    }
-
-    .form-wrapper .form-control,
-    .form-wrapper select,
-    .form-wrapper textarea {
-        width: 100%;
-        padding: 10px 12px;
-        border-radius: 6px;
-        border: 1px solid #ccc;
-        font-size: 15px;
-    }
-
-    .form-wrapper .form-control:focus,
-    .form-wrapper select:focus,
-    .form-wrapper textarea:focus {
-        border-color: #007bff;
-        box-shadow: 0px 0px 4px rgba(0, 123, 255, 0.4);
-        outline: none;
-    }
-
-    /* ---------- Buttons ---------- */
-    .form-wrapper .btn {
-        padding: 10px 18px;
-        border-radius: 6px;
-        font-size: 15px;
-        font-weight: 600;
-    }
-
-    .form-wrapper .btn-primary {
-        background: #007bff;
-        border: none;
-    }
-
-    .form-wrapper .btn-primary:hover {
-        background: #0056d6;
-    }
-
-    .form-wrapper .btn-secondary {
-        background: #6c757d;
-        border: none;
-        margin-left: 5px;
-        text-decoration: none;
-    }
-
-    .form-wrapper .btn-secondary:hover {
-        background: #565e64;
-    }
-
-    /* ---------- Error Message ---------- */
-    .alert-danger {
-        background: #f8d7da;
-        color: #721c24;
-        padding: 12px;
-        border-radius: 6px;
-        margin-bottom: 20px;
-    }
-</style>
-
 @section('content')
-<div class="form-wrapper">
-    <h2>Edit Result</h2>
+<div class="max-w-4xl mx-auto">
+    
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{{ route('results.index') }}" class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow hover:bg-gray-100 transition text-blue-900">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h2 class="text-2xl font-bold text-blue-900">Edit Result</h2>
+    </div>
 
     @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r shadow-sm">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-circle text-red-500"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-bold text-red-800">There were errors with your submission</h3>
+                    <ul class="mt-2 list-disc list-inside text-sm text-red-700 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
     @endif
 
-    <form action="{{ route('results.update', $result->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+    <div class="bg-white rounded-xl shadow-md p-8 border-t-4 border-red-600">
+        <form action="{{ route('results.update', $result->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-        <div class="mb-3">
-            <label>Student</label>
-            <select name="student_id" class="form-control" required>
-                @foreach($students as $student)
-                <option value="{{ $student->id }}" {{ $student->id == $result->student_id ? 'selected' : '' }}>
-                    {{ $student->first_name }} {{ $student->last_name }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+            <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Result Details</h3>
 
-        <div class="mb-3">
-            <label>Exam</label>
-            <select name="exam_id" class="form-control" required>
-                @foreach($exams as $exam)
-                <option value="{{ $exam->id }}" {{ $exam->id == $result->exam_id ? 'selected' : '' }}>
-                    {{ $exam->exam_name }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Student -->
+                <div class="md:col-span-2">
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Student <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="student_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Student</option>
+                            @foreach($students as $student)
+                            <option value="{{ $student->id }}" {{ $student->id == $result->student_id ? 'selected' : '' }}>
+                                {{ $student->first_name }} {{ $student->last_name }} ({{ $student->student_id }})
+                            </option>
+                            @endforeach
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                             <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label>Subject</label>
-            <select name="subject_id" class="form-control" required>
-                @foreach($subjects as $subject)
-                <option value="{{ $subject->id }}" {{ $subject->id == $result->subject_id ? 'selected' : '' }}>
-                    {{ $subject->subject_name }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+                <!-- Exam -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Exam <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="exam_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Exam</option>
+                            @foreach($exams as $exam)
+                            <option value="{{ $exam->id }}" {{ $exam->id == $result->exam_id ? 'selected' : '' }}>
+                                {{ $exam->exam_name }}
+                            </option>
+                            @endforeach
+                        </select>
+                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                             <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label>Obtained Marks</label>
-            <input type="number" name="obtained_marks" class="form-control" value="{{ old('obtained_marks', $result->obtained_marks) }}" required>
-        </div>
+                <!-- Subject -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Subject <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="subject_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Subject</option>
+                            @foreach($subjects as $subject)
+                            <option value="{{ $subject->id }}" {{ $subject->id == $result->subject_id ? 'selected' : '' }}>
+                                {{ $subject->subject_name }}
+                            </option>
+                            @endforeach
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                             <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label>Full Marks</label>
-            <input type="number" name="full_marks" class="form-control" value="{{ old('full_marks', $result->full_marks) }}" required>
-        </div>
+               <!-- Full Marks -->
+               <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Full Marks <span class="text-red-500">*</span></label>
+                    <input type="number" name="full_marks" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" value="{{ old('full_marks', $result->full_marks) }}" required>
+                </div>
 
-        <div class="mb-3">
-            <label>Pass Marks</label>
-            <input type="number" name="pass_marks" class="form-control" value="{{ old('pass_marks', $result->pass_marks) }}" required>
-        </div>
+                <!-- Pass Marks -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Pass Marks <span class="text-red-500">*</span></label>
+                    <input type="number" name="pass_marks" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" value="{{ old('pass_marks', $result->pass_marks) }}" required>
+                </div>
 
-        <div class="mb-3">
-            <label>Grade</label>
-            <input type="text" name="grade" class="form-control" value="{{ old('grade', $result->grade) }}" required>
-        </div>
+                <!-- Obtained Marks -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Obtained Marks <span class="text-red-500">*</span></label>
+                    <input type="number" name="obtained_marks" class="w-full px-4 py-2 border border-blue-500 bg-blue-50 rounded-lg focus:ring-2 focus:ring-blue-200 outline-none transition font-bold text-blue-900" value="{{ old('obtained_marks', $result->obtained_marks) }}" required>
+                </div>
 
-        <div class="mb-3">
-            <label>Remarks</label>
-            <textarea name="remarks" class="form-control">{{ old('remarks', $result->remarks) }}</textarea>
-        </div>
+                <!-- Grade -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Grade <span class="text-red-500">*</span></label>
+                    <input type="text" name="grade" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" value="{{ old('grade', $result->grade) }}" required>
+                </div>
 
-        <button type="submit" class="btn btn-primary">Update Result</button>
-        <a href="{{ route('results.index') }}" class="btn btn-secondary">Back</a>
-    </form>
+                <!-- Remarks -->
+                <div class="md:col-span-2">
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Remarks <span class="text-red-500">*</span></label>
+                    <input type="text" name="remarks" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" value="{{ old('remarks', $result->remarks) }}" required>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 border-t pt-6">
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fas fa-save"></i> Update Result
+                </button>
+                <a href="{{ route('results.index') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg transition">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
 </div>
 @endsection

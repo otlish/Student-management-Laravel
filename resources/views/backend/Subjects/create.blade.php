@@ -1,162 +1,118 @@
 @extends('backend.master')
 
-@push('style')
-<style>
-    .subject-wrapper {
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 20px;
-        font-family: 'Arial', sans-serif;
-    }
-
-    .subject-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-
-    .subject-wrapper h2 {
-        font-size: 2em;
-        font-weight: bold;
-        color: #4a4a00;
-        margin: 0;
-    }
-
-    .add-link {
-        display: inline-block;
-        padding: 10px 20px;
-        background-color: #4CAF50;
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-        font-weight: bold;
-        font-size: 1em;
-        transition: background-color 0.3s, transform 0.2s;
-    }
-
-    .add-link:hover {
-        background-color: #45a049;
-        transform: translateY(-2px);
-    }
-
-    .alert-danger {
-        background-color: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
-        padding: 15px;
-        border-radius: 8px;
-        margin-top: 20px;
-        font-size: 1em;
-    }
-
-    .form-group {
-        margin-bottom: 15px;
-    }
-
-    label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: 600;
-    }
-
-    input,
-    select {
-        width: 100%;
-        padding: 8px 10px;
-        font-size: 1em;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-    }
-
-    button {
-        padding: 10px 20px;
-        background-color: #4CAF50;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background-color: #45a049;
-    }
-</style>
-@endpush
-
 @section('content')
-<div class="subject-wrapper">
-    <div class="subject-header">
-        <h2>Add New Subject</h2>
-        <a href="{{ route('subjects.index') }}" class="add-link">Back to Subjects</a>
+<div class="max-w-4xl mx-auto">
+    
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{{ route('subjects.index') }}" class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow hover:bg-gray-100 transition text-blue-900">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h2 class="text-2xl font-bold text-blue-900">Add New Subject</h2>
     </div>
 
     @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r shadow-sm">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-circle text-red-500"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-bold text-red-800">There were errors with your submission</h3>
+                    <ul class="mt-2 list-disc list-inside text-sm text-red-700 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
     @endif
 
-    <form action="{{ route('subjects.store') }}" method="POST">
-        @csrf
+    <div class="bg-white rounded-xl shadow-md p-8 border-t-4 border-red-600">
+        <form action="{{ route('subjects.store') }}" method="POST">
+            @csrf
+            
+            <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Subject Details</h3>
 
-        <div class="form-group">
-            <label for="course_id">Course</label>
-            <select name="course_id" id="course_id" required>
-                <option value="">Select Course</option>
-                @foreach($courses as $course)
-                <option value="{{ $course->id }}" {{ old('course_id') == $course->id ? 'selected' : '' }}>
-                    {{ $course->course_name }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Course Selection -->
+                 <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Course <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="course_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Course</option>
+                            @foreach($courses as $course)
+                            <option value="{{ $course->id }}" {{ old('course_id') == $course->id ? 'selected' : '' }}>
+                                {{ $course->course_name }}
+                            </option>
+                            @endforeach
+                        </select>
+                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="form-group">
-            <label for="subject_name">Subject Name</label>
-            <input type="text" name="subject_name" id="subject_name" value="{{ old('subject_name') }}" required>
-        </div>
+                <!-- Teacher Selection -->
+                <div>
+                     <label class="block mb-2 text-sm font-bold text-gray-700">Assign Teacher <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="teacher_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Teacher</option>
+                            @foreach($teachers as $teacher)
+                            <option value="{{ $teacher->id }}" {{ old('teacher_id') == $teacher->id ? 'selected' : '' }}>
+                                {{ $teacher->first_name }} {{ $teacher->last_name }}
+                            </option>
+                            @endforeach
+                        </select>
+                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="form-group">
-            <label for="subject_code">Subject Code</label>
-            <input type="text" name="subject_code" id="subject_code" value="{{ old('subject_code') }}" required>
-        </div>
+                <!-- Subject Code -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Subject Code <span class="text-red-500">*</span></label>
+                    <input type="text" name="subject_code" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" value="{{ old('subject_code') }}" placeholder="e.g. SUB-101" required>
+                </div>
 
-        <div class="form-group">
-            <label for="credit_hours">Credit Hours</label>
-            <select name="credit_hours" id="credit_hours" required>
-                <option value="">-- Select Credit Hours --</option>
-                @foreach([1,2,3,4,5,6] as $hour)
-                <option value="{{ $hour }}" {{ old('credit_hours') == $hour ? 'selected' : '' }}>
-                    {{ $hour }} {{ Str::plural('Credit', $hour) }}
-                </option>
-                @endforeach
-            </select>
-            @error('credit_hours')
-            <small class="text-danger">{{ $message }}</small>
-            @enderror
-        </div>
+                <!-- Subject Name -->
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700">Subject Name <span class="text-red-500">*</span></label>
+                    <input type="text" name="subject_name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition" value="{{ old('subject_name') }}" placeholder="e.g. Data Structures" required>
+                </div>
 
+                <!-- Credit Hours -->
+                <div>
+                     <label class="block mb-2 text-sm font-bold text-gray-700">Credit Hours <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select name="credit_hours" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition appearance-none bg-white" required>
+                            <option value="">Select Credits</option>
+                             @foreach([1,2,3,4,5,6] as $hour)
+                            <option value="{{ $hour }}" {{ old('credit_hours') == $hour ? 'selected' : '' }}>
+                                {{ $hour }} {{ Str::plural('Credit', $hour) }}
+                            </option>
+                            @endforeach
+                        </select>
+                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-700">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                    @error('credit_hours')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                </div>
+            </div>
 
-        <div class="form-group">
-            <label for="teacher_id">Teacher</label>
-            <select name="teacher_id" id="teacher_id" required>
-                <option value="">Select Teacher</option>
-                @foreach($teachers as $teacher)
-                <option value="{{ $teacher->id }}" {{ old('teacher_id') == $teacher->id ? 'selected' : '' }}>
-                    {{ $teacher->first_name }} {{ $teacher->last_name }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+            <div class="flex items-center gap-4 border-t pt-6">
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fas fa-save"></i> Save Subject
+                </button>
+                <a href="{{ route('subjects.index') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg transition">
+                    Cancel
+                </a>
+            </div>
 
-        <button type="submit">Save Subject</button>
-        <a href="{{ route('teachers.index') }}" class="btn btn-secondary">Back</a>
-    </form>
+        </form>
+    </div>
 </div>
 @endsection

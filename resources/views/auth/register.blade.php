@@ -1,162 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Register</title>
-
-  <style>
-    /* RESET */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Poppins", sans-serif;
-    }
-
-    body {
-      background: #f0f4f8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      padding: 20px;
-    }
-
-    /* CONTAINER */
-    .register-box {
-      background: #ffffff;
-      padding: 40px;
-      width: 380px;
-      border-radius: 12px;
-      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.15);
-      animation: fadeIn 0.4s ease-in-out;
-    }
-
-    .register-box h2 {
-      text-align: center;
-      color: #004080;
-      margin-bottom: 25px;
-      font-size: 1.9em;
-      font-weight: 600;
-    }
-
-    /* INPUT WRAPPER */
-    .input-group {
-      margin-bottom: 15px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.95em;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #004080;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 1em;
-      transition: 0.3s;
-    }
-
-    input:focus {
-      border-color: #004080;
-      outline: none;
-      box-shadow: 0 0 5px rgba(0, 64, 128, 0.3);
-    }
-
-    /* BUTTON */
-    button {
-      width: 100%;
-      padding: 12px;
-      background-color: #ffcc00;
-      border: none;
-      border-radius: 6px;
-      color: #004080;
-      font-size: 1.1em;
-      cursor: pointer;
-      font-weight: bold;
-      margin-top: 10px;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      background: #e6b800;
-    }
-
-    /* ERROR BOX */
-    .error-box {
-      background: #ffe5e5;
-      color: #c40000;
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      font-size: 0.9em;
-    }
-
-    /* ANIMATION */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
-  <div class="register-box">
-
-    <h2>Create Account</h2>
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Create Account</h2>
 
     @if ($errors->any())
-    <div class="error-box">
-      <ul>
-        @foreach ($errors->all() as $error)
+    <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+      <ul class="list-disc pl-5">
+        @foreach ($errors->all() as $error )
         <li>{{ $error }}</li>
         @endforeach
       </ul>
     </div>
     @endif
 
-    <form method="POST" action="{{ route('register.store') }}">
+    <form action="{{ route('register.store') }}" method="post">
       @csrf
-
-      <div class="input-group">
-        <label>Name</label>
-        <input type="text" name="name" value="{{ old('name') }}" required autofocus>
+      
+      <!-- Name -->
+      <div class="mb-4">
+        <label class="block text-gray-600 font-medium mb-1">Full Name</label>
+        <input type="text" name="name" value="{{ old('name') }}" placeholder="Enter your full name"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:outline-none" required autofocus>
       </div>
 
-      <div class="input-group">
-        <label>Email</label>
-        <input type="email" name="email" autocomplete="off" required>
+      <!-- Email -->
+      <div class="mb-4">
+        <label class="block text-gray-600 font-medium mb-1">Email</label>
+        <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter your email"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:outline-none" required>
       </div>
 
-      <div class="input-group">
-        <label>Password</label>
-        <input type="password" name="password" autocomplete="new-password" required>
+      <!-- Password -->
+      <div class="mb-4">
+        <label class="block text-gray-600 font-medium mb-1">Password</label>
+        <input type="password" name="password" placeholder="Create a password"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:outline-none" required autocomplete="new-password">
       </div>
 
-      <div class="input-group">
-        <label>Confirm Password</label>
-        <input type="password" name="password_confirmation" autocomplete="new-password" required>
+      <!-- Confirm Password -->
+      <div class="mb-6">
+        <label class="block text-gray-600 font-medium mb-1">Confirm Password</label>
+        <input type="password" name="password_confirmation" placeholder="Confirm your password"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:outline-none" required autocomplete="new-password">
       </div>
 
-
-      <button type="submit">Register</button>
+      <!-- Submit Button -->
+      <button type="submit"
+        class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition font-bold shadow-md hover:shadow-lg">
+        Sign Up
+      </button>
     </form>
 
+    <!-- Footer Links -->
+    <p class="text-center text-gray-600 text-sm mt-6">
+      Already have an account?
+      <a href="{{ route('login') }}" class="text-red-600 hover:underline font-semibold">
+        Login
+      </a>
+    </p>
   </div>
 
 </body>
-
 </html>
